@@ -2,3 +2,4 @@ requests
 aiogram
 python-dotenv
 aiohttp
+asyncio
