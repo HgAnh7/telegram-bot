@@ -19,7 +19,7 @@ selected_songs = {}
 MAX_LOSSLESS_SIZE = 49 * 1024 * 1024
 
 async def lossless_file(session: aiohttp.ClientSession, url: str, name: str):
-	async with session.get(url, headers=NCT_DOWNLOAD_HEADERS, timeout=120) as response:
+	async with session.get(url, timeout=120) as response:
 		response.raise_for_status()
 		if response.content_length and response.content_length > MAX_LOSSLESS_SIZE:
 			raise ValueError("file_too_large")
