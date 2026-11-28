@@ -26,7 +26,8 @@ async def lossless_file(session: aiohttp.ClientSession, url: str, name: str):
 
 		buffer = io.BytesIO(await response.read())
 
-	filename = f"{name or 'nhaccuatui'}.flac"
+	#filename = f"{name or 'nhaccuatui'}.flac"
+	filename = f"{name or 'nhaccuatui'}.mp3"
 	return BufferedInputFile(buffer.getvalue(), filename=filename)
 
 @router.message(Command("nct"))
@@ -81,7 +82,7 @@ async def choose_song(callback: CallbackQuery):
 		return
 
 	song = songs[index - 1]
-	#print(song["streamURL"]) ####
+	print(song["streamURL"]) ####
 	# Lưu bài hát mà user đã chọn
 	selected_songs[callback.from_user.id] = song
 
