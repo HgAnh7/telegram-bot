@@ -26,8 +26,8 @@ async def lossless_file(session: aiohttp.ClientSession, url: str, name: str):
 
 		buffer = io.BytesIO(await response.read())
 
-	#filename = f"{name or 'nhaccuatui'}.flac"
-	filename = f"{name or 'nhaccuatui'}.mp3"
+	filename = f"{name or 'nhaccuatui'}.flac"
+	#filename = f"{name or 'nhaccuatui'}.mp3"
 	return BufferedInputFile(buffer.getvalue(), filename=filename)
 
 @router.message(Command("nct"))
@@ -154,10 +154,10 @@ async def quality_choose(callback: CallbackQuery, http: aiohttp.ClientSession):
 		if quality == "lossless":
 			document = await lossless_file(http, stream_url, song.get("name", ""))
 		else:
-			document = stream_url
+			audio = stream_url
 
 		await callback.message.answer_audio(
-			audio=document,
+			audio=audio,
 			caption=f"🎵 {song['name']}\n👤 {song['artistName']}",
 		)
 	except ValueError as error:
