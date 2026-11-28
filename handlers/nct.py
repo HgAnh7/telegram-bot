@@ -156,8 +156,8 @@ async def quality_choose(callback: CallbackQuery, http: aiohttp.ClientSession):
 		else:
 			document = stream_url
 
-		await callback.message.answer_document(
-			document=document,
+		await callback.message.answer_audio(
+			audio=document,
 			caption=f"🎵 {song['name']}\n👤 {song['artistName']}",
 		)
 	except ValueError as error:
