@@ -14,6 +14,8 @@ from handlers.routers import router
 async def main():
     bot = Bot(token=BOT_TOKEN)
 
+    await bot.delete_webhook(drop_pending_updates=True)
+
     async with aiohttp.ClientSession() as http:
         dp = Dispatcher(http=http)
         dp.include_router(router)
