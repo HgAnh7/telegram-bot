@@ -1,6 +1,7 @@
 
 import io
 import aiohttp
+import asyncio
 from aiogram import Router, F
 from aiogram.filters import Command
 from aiogram.types import Message, CallbackQuery, BufferedInputFile
