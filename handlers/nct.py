@@ -96,7 +96,7 @@ async def choose_song(callback: CallbackQuery):
 	await callback.message.edit_text(
 		f"🎵 {song['name']}\n\n"
 		f"👤 {song['artistName']}\n\n"
-		"Chọn chất lượng:",
+		"💡 Chọn chất lượng nhạc:",
 		reply_markup=keyboard
 	)
 
@@ -154,10 +154,10 @@ async def quality_choose(callback: CallbackQuery, http: aiohttp.ClientSession):
 		if quality == "lossless":
 			document = await lossless_file(http, stream_url, song.get("name", ""))
 		else:
-			audio = stream_url
+			document = stream_url
 
-		await callback.message.answer_audio(
-			audio=audio,
+		await callback.message.answer_document(
+			document=document,
 			caption=f"🎵 {song['name']}\n👤 {song['artistName']}",
 		)
 	except ValueError as error:
